@@ -29,6 +29,7 @@ En este documento no nos detendremos a explicar en detalle cómo crear un makefi
 ## ¿Cómo funciona 'make'?
 
 Supongamos que tenemos la siguiente estructura:
+```
 .
 │
 └─── src/  
@@ -37,6 +38,7 @@ Supongamos que tenemos la siguiente estructura:
 |     └─── utils.h
 |     └─── utils.c
 └─── makefile
+```
 
 Si funciona todo bien, en un proyecto Flex veremos algo como esto:
 ```
