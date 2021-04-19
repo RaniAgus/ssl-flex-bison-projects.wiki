@@ -19,7 +19,7 @@ make: Nothing to be done for 'all'.
 
 4) Para los alumnos, familiarizarnos con esta herramienta no es fundamental para trabajar en proyectos grandes (existen IDEs como Eclipse que los generan automáticamente por nosotros), pero sí nos da más libertad para utilizar cualquier IDE (CLion es uno que recomiendo) o sino un editor de texto menos "intrusivo" (como el conocido VSCode, Sublime Text, etc), o incluso, uno más "de consola" (como Vim, NeoVim, etc). De esta forma, no dependeremos de un entorno en específico (y menos si ese entorno es Eclipse). 
 
-De hecho, hay grupos que desarrollan su TP de Sistemas Operativos en VSCode como este grupo que se copó y nos trajo [un tutorial de cómo hacerlo nosotros mismos](https://github.com/dariokozicki/utnso-vscode), y la herramienta que les permite hacer eso es, justamente, el comando `make`.
+De hecho, hay grupos que desarrollan su TP de Sistemas Operativos en VSCode como este grupo que se copó y nos trajo [un tutorial de cómo hacerlo nosotros mismos](https://github.com/dariokozicki/utnso-vscode), y la herramienta que les permite hacer eso es, justamente, compilar con `make`.
 
 En este documento no nos detendremos a explicar en detalle cómo crear un makefile, sino que pasaremos directamente a explicar su funcionamiento. Si estás interesado en ver cómo funciona uno, te recomiendo ir viendo este material:
 - [La guía introductoria del principio](http://www.chuidiang.org/clinux/herramientas/makefile.php)
