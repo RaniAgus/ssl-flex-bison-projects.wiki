@@ -49,7 +49,7 @@ bison -v -d -o"obj/main.tab.c" src/main.y
 gcc -Isrc -Iobj -Wall -c -o "obj/main.tab.o" obj/main.tab.c
 flex  -o"obj/main.yy.c" src/main.l
 gcc -Isrc -Iobj -Wall -c -o "obj/main.yy.o" obj/main.yy.c
-gcc -Isrc -Iobj -Wall -o "main.out" obj/main.tab.o obj/main.yy.o obj/utils.o -lm -lfl -ly
+gcc -Isrc -Iobj -Wall -o "main.out" obj/main.tab.o obj/main.yy.o obj/utils.o -lfl -ly
 =================[ Build main.out done! ]=================
 ```
 Lo que hizo el `makefile` es reconocer que el archivo `main.out` no existe (por ser la primera vez que ejecutamos `make`), entonces procede a compilar ese objeto de la siguiente forma:
@@ -76,7 +76,7 @@ gcc -Isrc -Iobj -Wall -c -o "obj/main.yy.o" obj/main.yy.c
 
 Por último, ejecuta `gcc` para compilar el código assembly, incluyendo las bibliotecas necesarias con `-l` y haciendo los includes de los otros `*.h` hechos por el usuario utilizando el flag `-I`.
 ```
-gcc -Isrc -Iobj -Wall -o "main.out" obj/main.tab.o obj/main.yy.o obj/utils.o -lm -lfl -ly
+gcc -Isrc -Iobj -Wall -o "main.out" obj/main.tab.o obj/main.yy.o obj/utils.o -lfl -ly
 ```
 En definitiva, hicimos lo mismo que haríamos nosotros manualmente, pero ejecutando un solo comando, ¡y sin tener que recordar qué decirle a `gcc` para que encuentre dónde está todo lo que necesita!
 
@@ -103,7 +103,7 @@ bison -v -d --debug -o"obj/main.tab.c" src/main.y
 gcc -Isrc -Iobj -Wall -DDEBUG -g -c -o "obj/main.tab.o" obj/main.tab.c
 flex -d -o"obj/main.yy.c" src/main.l
 gcc -Isrc -Iobj -Wall -DDEBUG -g -c -o "obj/main.yy.o" obj/main.yy.c
-gcc -Isrc -Iobj -Wall -DDEBUG -g -o "main.out" obj/main.yy.o obj/utils.o -lm -lfl -ly
+gcc -Isrc -Iobj -Wall -DDEBUG -g -o "main.out" obj/main.yy.o obj/utils.o -lfl -ly
 =================[ Build main.out done! ]=================
 ```
 
