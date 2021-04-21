@@ -44,11 +44,11 @@ Supongamos que tenemos la siguiente estructura:
 Si funciona todo bien, en un proyecto Flex veremos algo como esto:
 ```
 mkdir -p obj
+gcc -Isrc -Iobj -Wall -c -o "obj/utils.o" src/utils.c
 bison -v -d -o"obj/main.tab.c" src/main.y
 gcc -Isrc -Iobj -Wall -c -o "obj/main.tab.o" obj/main.tab.c
 flex  -o"obj/main.yy.c" src/main.l
 gcc -Isrc -Iobj -Wall -c -o "obj/main.yy.o" obj/main.yy.c
-gcc -Isrc -Iobj -Wall -c -o "obj/utils.o" src/utils.c
 gcc -Isrc -Iobj -Wall -o "main.out" obj/main.tab.o obj/main.yy.o obj/utils.o -lm -lfl -ly
 =================[ Build main.out done! ]=================
 ```
@@ -67,10 +67,11 @@ flex  -o"obj/main.yy.c" src/main.l
 ```
 En el medio, va generando el código assembly por cada archivo `*.c` que exista en nuestro proyecto. Esto hace que, en caso de que no haga falta volver a compilar ese archivo en un futuro, nos salteemos un paso en el proceso de compilación.
 ```
+gcc -Isrc -Iobj -Wall -c -o "obj/utils.o" src/utils.c
+...
 gcc -Isrc -Iobj -Wall -c -o "obj/main.tab.o" obj/main.tab.c
 ...
 gcc -Isrc -Iobj -Wall -c -o "obj/main.yy.o" obj/main.yy.c
-gcc -Isrc -Iobj -Wall -c -o "obj/utils.o" src/utils.c
 ```
 
 Por último, ejecuta `gcc` para compilar el código assembly, incluyendo las bibliotecas necesarias con `-l` y haciendo los includes de los otros `*.h` hechos por el usuario utilizando el flag `-I`.
@@ -97,11 +98,11 @@ Lo que hará es eliminar los archivos generados y ejecutar `bison`, `flex` y `gc
 rm -rf obj
 rm -f *.out
 mkdir -p obj
+gcc -Isrc -Iobj -Wall -DDEBUG -g -c -o "obj/utils.o" src/utils.c
 bison -v -d --debug -o"obj/main.tab.c" src/main.y
 gcc -Isrc -Iobj -Wall -DDEBUG -g -c -o "obj/main.tab.o" obj/main.tab.c
 flex -d -o"obj/main.yy.c" src/main.l
 gcc -Isrc -Iobj -Wall -DDEBUG -g -c -o "obj/main.yy.o" obj/main.yy.c
-gcc -Isrc -Iobj -Wall -DDEBUG -g -c -o "obj/utils.o" src/utils.c
 gcc -Isrc -Iobj -Wall -DDEBUG -g -o "main.out" obj/main.yy.o obj/utils.o -lm -lfl -ly
 =================[ Build main.out done! ]=================
 ```
