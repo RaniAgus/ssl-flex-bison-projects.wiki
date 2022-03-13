@@ -17,15 +17,14 @@ make: Nothing to be done for 'all'.
 
 3) Para los profes, uno puede trabajar con varios ejemplos al mismo tiempo (como los que están en este repo) y no hace falta acordarse cuáles hay que compilar y probar y cuáles no, el makefile se encarga específicamente de buscar cuáles dependencias tienen un timestamp (fecha de modificación) mayor a la última compilación, para hacer `bison`, `flex` y `gcc` solamente de esos archivos.
 
-4) Para los alumnos, familiarizarnos con esta herramienta no es fundamental para trabajar en proyectos grandes (existen IDEs como Eclipse que los generan automáticamente por nosotros), pero sí nos da más libertad para utilizar cualquier IDE (CLion es uno que recomiendo) o sino un editor de texto menos "intrusivo" (como el conocido VSCode, Sublime Text, etc), o incluso, uno más "de consola" (como Vim, NeoVim, etc). De esta forma, no dependeremos de un entorno en específico (y menos si ese entorno es Eclipse). 
+4) Para los alumnos, familiarizarnos con esta herramienta no es fundamental para trabajar en proyectos grandes (existen IDEs como Eclipse que los generan automáticamente por nosotros), pero sí nos da más libertad para utilizar cualquier IDE o sino un editor de texto menos "intrusivo" (como VSCode, Sublime Text, etc), o incluso, uno más "de consola" (como Vim, Emacs, etc). De esta forma, no dependeremos de un entorno en específico. 
 
 De hecho, hay grupos que desarrollan su TP de Sistemas Operativos en VSCode y la herramienta que les permite hacer eso es, justamente, compilar con `make`.
 
 En este documento no nos detendremos a explicar en detalle cómo crear un makefile, sino que pasaremos directamente a explicar su funcionamiento. Si estás interesado en ver cómo funciona uno, te recomiendo ir viendo este material:
-- [La guía introductoria del principio](http://www.chuidiang.org/clinux/herramientas/makefile.php)
-- [Esta guía en inglés, que sigue siendo introductoria pero explica más cosas](https://www.cs.colby.edu/maxwell/courses/tutorials/maketutor/)
-- [El makefile para compilar proyectos en VSCode](https://github.com/dariokozicki/utnso-vscode#parte-1-carpetas-y-makefiles)
-- [Este video en youtube, también en inglés, que explica errores comunes al desarrollar y nos puede salvar de un par de dolores de cabeza](https://www.youtube.com/watch?v=l5KqE0DMG-Q&list=PL9IEJIKnBJjEPxenuhKU7J5smY4XjFnyg&index=4)
+- [Esta playlist](https://www.youtube.com/playlist?list=PL9IEJIKnBJjEPxenuhKU7J5smY4XjFnyg)
+- [Este tutorial escrito](https://makefiletutorial.com/)
+- [La docu oficial (crean o no, es muy fácil de leer)](https://www.gnu.org/software/make/manual/html_node/)
 
 ## ¿Cómo funciona 'make'?
 
@@ -89,7 +88,7 @@ Hace lo que muestra por pantalla: elimina el ejecutable y la subcarpeta `obj/`:
 rm -rf obj
 rm -f *.exe
 ```
-El flag `-r` indica que se elimina el directorio y sus sub-directorios, y `-f` ayuda a que no nos imprima un error si no se encuentra ningún archivo por eliminar.
+El flag `-r` (a.k.a. "recursive") indica que se elimina el directorio y sus sub-directorios , y `-f` (a.k.a. "force") ayuda a que no nos imprima un error si no se encuentra ningún archivo por eliminar.
 
 ## ¿Cómo funciona 'make debug'?
 
